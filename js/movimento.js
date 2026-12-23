@@ -50,7 +50,7 @@ const NUM=/^((?:- )?(?:R\$\s?)?)([\d.]+)((?:,\d+)?\s?(?:%|mil)?)$/;
 function conta(el){if(el.children.length||el.dataset.ct)return;const o=el.textContent,m=NUM.exec(o.trim());if(!m)return;const n=+m[2].replace(/\./g,'');if(!(n>4)||!isFinite(n))return;el.dataset.ct=1;const t0=performance.now(),D=750;(function q(t){const k=Math.min(1,Math.max(0,(t-t0)/D)),z=1-Math.pow(1-k,4);if(!el.isConnected)return;el.textContent=k<1?m[1]+nf(Math.round(n*z))+m[3]:o;if(k<1)requestAnimationFrame(q)})(t0)}
 
 // peças que surgem ao rolar
-const PECA='.po,.mos>*,.cx,.faixa,.recb,.ind,.lista>*,.nfl,.g4>*,.g2>*,.g3>*,.rola>*,.sts>*,.cab,.gr>*,.viv,.qu,.k,.fo,.emb,.cols,.hb',NUMS='.dt b,.k b,.nt .n,.big,.pt3 b,.cx>b,.cx b[style*="font-size"],.gd b';
+const PECA='.po,.mos>*,.cx,.faixa,.recb,.ind,.lista>*,.nfl,.g4>*,.g2>*,.g3>*,.rola>*,.sts>*,.cab,.gr>*,.viv,.qu,.k,.fo,.emb,.cols,.hb,.embs>*,.lemb>*',NUMS='.dt b,.k b,.hn,.wg>b,.nt .n,.big,.pt3 b,.cx>b,.cx b[style*="font-size"],.gd b';
 let vigia=null;
 function surge(raizEl,box){vigia?.disconnect();const visto=new WeakSet();vigia=new IntersectionObserver(l=>{let i=0;l.forEach(x=>{if(!x.isIntersecting||visto.has(x.target))return;const el=x.target;visto.add(el);vigia.unobserve(el);
   if(el.matches(NUMS))conta(el);
