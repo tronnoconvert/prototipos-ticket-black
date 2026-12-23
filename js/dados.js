@@ -144,10 +144,20 @@ let MISSOES=[
  {id:'m4',t:'Assista a uma aula de milhas',f:1,n:1,pt:40,ic:'graduation-cap',go:'aulas'},
  {id:'m5',t:'Indique uma amiga ou amigo',f:0,n:1,pt:100,ic:'gift',go:'indicar'}
 ];
+// [quem, texto, quando, tela, argumento, nova, {b:ícone do selo, img:foto à direita, com:[outras pessoas], mais:quantas além delas}]
 let NOTIF=[
- ['matheus','abriu uma promoção: Paris na primavera','há 20 min','promo','p1',1],['bruna','também vai estar em Paris na mesma época','há 1 h','mesmo','paris',1],['leo','bateu palma para a sua viagem a Lisboa','há 2 h','perfil','leo',1],
- ['matheus','respondeu uma pergunta na caixinha','há 3 h','caixinha','',0],['ana','agradeceu a sua dica de Lisboa','há 3 h','destino','lisboa',0],['matheus','abriu um alerta: 100% de bônus na transferência','há 5 h','radar','',0],
- ['joana','começou a seguir você','há 7 h','perfil','joana',0],['caio','respondeu ao seu comentário','há 9 h','comentarios','a9',0],['igor','entrou pelo seu convite','ontem','indicar','',0],['matheus','marcou uma live para esta semana','ontem','lives','',0],['helena','curtiu a sua foto','ontem','perfil','helena',0],['sofia','também quer ir para Kyoto','há 2 dias','destino','kyoto',0]
+ ['matheus','abriu uma promoção: Paris na primavera','há 20 min','promo','p1',1,{b:'ticket',img:'paris'}],
+ ['bruna','também vão estar em Paris na mesma época','há 1 h','mesmo','paris',1,{b:'plane',img:'paris3',com:['sofia']}],
+ ['leo','bateram palma para a sua viagem a Lisboa','há 2 h','destino','lisboa',1,{b:'hand',img:'lisboa',com:['helena'],mais:12}],
+ ['matheus','respondeu uma pergunta na caixinha','há 3 h','caixinha','',0,{b:'circle-help'}],
+ ['ana','agradeceu a sua dica de Lisboa','há 3 h','destino','lisboa',0,{b:'map-pin',img:'lisboa3'}],
+ ['matheus','abriu um alerta: 100% de bônus na transferência','há 5 h','radar','',0,{b:'radar'}],
+ ['joana','começou a seguir você','há 7 h','perfil','joana',0,{b:'user'}],
+ ['caio','respondeu ao seu comentário','há 9 h','comentarios','a9',0,{b:'message-circle',img:'machu2'}],
+ ['igor','entrou pelo seu convite','ontem','indicar','',0,{b:'gift'}],
+ ['matheus','marcou uma live para esta semana','ontem','lives','',0,{b:'video'}],
+ ['helena','começou a seguir você','ontem','perfil','helena',0,{b:'user'}],
+ ['sofia','também querem ir para Kyoto','há 2 dias','destino','kyoto',0,{b:'heart',img:'kyoto',com:['thiago'],mais:5}]
 ];
 const PASSADO=[['lisboa','out 2026'],['ba','mai 2026'],['rio','fev 2026']];
 const VISITADOS=['France_','Portugal','Argentina','Brazil','Spain','Uruguay','Chile'].filter(x=>x!='France_');
